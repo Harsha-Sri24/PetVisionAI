@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PetVision AI — AI-powered veterinary health visualization using Stable Diffusion. Generate realistic, educational animal health images with structured prompt engineering.">
+    <title>PetVision AI — Veterinary Health Visualization</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+    <!-- Animated background -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="scan-line"></div>
+
+    <!-- Main Layout -->
+    <div class="app-layout">
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10 5.172C10 3.782 8.423 2.679 6.5 3c-2.823.47-4.113 6.006-4 7 .08.703 1.725 1.722 3.656 1 1.261-.472 1.96-1.45 2.344-2.5"/>
+                            <path d="M14.267 5.172c0-1.39 1.577-2.493 3.5-2.172 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5"/>
+                            <path d="M8 14v.5"/>
+                            <path d="M16 14v.5"/>
+                            <path d="M11.25 16.25h1.5L12 17l-.75-.75z"/>
+                            <path d="M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444c0-1.061-.162-2.2-.493-3.309m-9.243-6.082A8.801 8.801 0 0 1 12 5c.78 0 1.5.108 2.161.306"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="logo-title">PetVision AI</h1>
+                        <p class="logo-subtitle">Veterinary Visualization</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-content">
+                <!-- Animal Selection -->
+                <div class="control-group">
+                    <label class="control-label" for="animal-select">
+                        <span class="label-icon">🐾</span> Animal
+                    </label>
+                    <select id="animal-select" class="control-select">
+                        <option value="dog" selected>Dog</option>
+                        <option value="cat">Cat</option>
+                        <option value="rabbit">Rabbit</option>
+                    </select>
+                </div>
+
+                <!-- Breed -->
+                <div class="control-group">
+                    <label class="control-label" for="breed-select">
+                        <span class="label-icon">🐶</span> Breed
+                    </label>
+                    <select id="breed-select" class="control-select">
+                        <option value="Golden Retriever" selected>Golden Retriever</option>
+                        <option value="Labrador Retriever">Labrador Retriever</option>
+                        <option value="German Shepherd">German Shepherd</option>
+                        <option value="French Bulldog">French Bulldog</option>
+                        <option value="Pug">Pug</option>
+                        <option value="Beagle">Beagle</option>
+                        <option value="Rottweiler">Rottweiler</option>
+                        <option value="Siberian Husky">Siberian Husky</option>
+                        <option value="Boxer">Boxer</option>
+                        <option value="Dachshund">Dachshund</option>
+                        <option value="Doberman Pinscher">Doberman Pinscher</option>
+                        <option value="Border Collie">Border Collie</option>
+                        <option value="Cocker Spaniel">Cocker Spaniel</option>
+                        <option value="Chihuahua">Chihuahua</option>
+                        <option value="Shih Tzu">Shih Tzu</option>
+                    </select>
+                </div>
+
+                <!-- Condition -->
+                <div class="control-group">
+                    <label class="control-label" for="condition-select">
+                        <span class="label-icon">🩺</span> Condition
+                    </label>
+                    <select id="condition-select" class="control-select">
+                        <option value="healthy">✅ Healthy (Baseline)</option>
+                        <option value="injured_leg" selected>Injured leg</option>
+                        <option value="bandaged_limb">Bandaged limb</option>
+                        <option value="swollen_joint">Swollen joint</option>
+                        <option value="open_wound">Open wound</option>
+                        <option value="skin_rash">Skin rash</option>
+                        <option value="hair_loss">Hair loss (alopecia)</option>
+                        <option value="conjunctivitis">Conjunctivitis (eye infection)</option>
+                        <option value="ear_infection">Ear infection</option>
+                        <option value="obesity">Obesity</option>
+                        <option value="underweight">Underweight</option>
+                        <option value="post_surgery">Post-surgery (stitches)</option>
+                        <option value="hot_spot">Hot spot (inflamed skin)</option>
+                    </select>
+                </div>
+
+                <!-- Environment -->
+                <div class="control-group">
+                    <label class="control-label" for="environment-select">
+                        <span class="label-icon">📍</span> Environment
+                    </label>
+                    <select id="environment-select" class="control-select">
+                        <option value="veterinary clinic" selected>Veterinary Clinic</option>
+                        <option value="home">Home</option>
+                        <option value="outdoor">Outdoor</option>
+                        <option value="shelter">Animal Shelter</option>
+                    </select>
+                </div>
+
+                <!-- Severity -->
+                <div class="control-group" id="severity-group">
+                    <label class="control-label" for="severity-select">
+                        <span class="label-icon">📊</span> Severity
+                    </label>
+                    <select id="severity-select" class="control-select">
+                        <option value="mild">Mild</option>
+                        <option value="moderate" selected>Moderate</option>
+                        <option value="severe">Severe</option>
+                    </select>
+                </div>
+
+
+
+                <div class="sidebar-divider"></div>
+
+                <!-- Action Buttons -->
+                <button class="btn btn-primary" id="btn-generate">
+                    <span class="btn-icon">⚡</span>
+                    <span>Generate</span>
+                </button>
+                <button class="btn btn-secondary" id="btn-compare">
+                    <span class="btn-icon">⚖️</span>
+                    <span>Compare Naive vs Structured</span>
+                </button>
+            </div>
+
+            <!-- Ethics Disclaimer -->
+            <div class="sidebar-footer">
+                <div class="ethics-notice">
+                    <p>🔬 AI-generated illustration for <strong>educational purposes only</strong>.</p>
+                    <p>⚕️ Not a substitute for professional veterinary advice.</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="main-content" id="main-content">
+
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+                <div class="tab-bar">
+                    <button class="tab active" data-tab="generate" id="tab-generate">
+                        <span class="tab-icon">🎨</span> Generate
+                    </button>
+                    <button class="tab" data-tab="compare" id="tab-compare">
+                        <span class="tab-icon">⚖️</span> Compare
+                    </button>
+                    <button class="tab" data-tab="evaluation" id="tab-evaluation">
+                        <span class="tab-icon">📊</span> Evaluation
+                    </button>
+                    <button class="tab" data-tab="ethics" id="tab-ethics">
+                        <span class="tab-icon">🛡️</span> Ethics & Controls
+                    </button>
+                </div>
+                <div class="status-indicator" id="status-indicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Ready</span>
+                </div>
+            </div>
+
+            <!-- ===== GENERATE TAB ===== -->
+            <div class="tab-content active" id="content-generate">
+                <!-- Prompt Preview -->
+                <div class="card prompt-preview-card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <span class="card-icon">📝</span> Live Prompt Preview
+                        </h2>
+                        <div class="prompt-toggle">
+                            <button class="toggle-btn active" data-prompt="structured" id="toggle-structured">Structured</button>
+                            <button class="toggle-btn" data-prompt="naive" id="toggle-naive">Naive</button>
+                        </div>
+                    </div>
+                    <div class="prompt-display">
+                        <div class="prompt-text" id="prompt-preview-text">
+                            Adjust the controls to see your prompt update in real-time...
+                        </div>
+                        <div class="prompt-meta">
+                            <span class="meta-badge" id="prompt-word-count">0 words</span>
+                            <span class="meta-badge" id="prompt-type-badge">Structured</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image Gallery -->
+                <div class="card gallery-card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <span class="card-icon">🖼️</span> Generated Images
+                        </h2>
+                        <span class="card-badge" id="gallery-count">0 images</span>
+                    </div>
+                    <div class="gallery" id="image-gallery">
+                        <div class="gallery-placeholder">
+                            <div class="placeholder-icon">
+                                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.3">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                                    <polyline points="21 15 16 10 5 21"/>
+                                </svg>
+                            </div>
+                            <p>Click <strong>Generate</strong> to create veterinary visualizations</p>
+                            <p class="hint">Images will appear here after generation</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generation Info -->
+                <div class="card info-card" id="generation-info" style="display:none;">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <span class="card-icon">ℹ️</span> Generation Details
+                        </h2>
+                    </div>
+                    <div class="info-grid" id="info-grid">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== COMPARE TAB ===== -->
+            <div class="tab-content" id="content-compare">
+                <div class="comparison-container" id="comparison-container">
+                    <div class="compare-placeholder">
+                        <div class="placeholder-icon">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.3">
+                                <line x1="12" y1="2" x2="12" y2="22"/>
+                                <rect x="2" y="4" width="8" height="16" rx="1"/>
+                                <rect x="14" y="4" width="8" height="16" rx="1"/>
+                            </svg>
+                        </div>
+                        <p>Click <strong>Compare Naive vs Structured</strong> to see side-by-side results</p>
+                        <p class="hint">This will generate images using both naive and structured prompts</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== EVALUATION TAB ===== -->
+            <div class="tab-content" id="content-evaluation">
+                <div class="eval-container" id="eval-container">
+                    <div class="compare-placeholder">
+                        <div class="placeholder-icon">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.3">
+                                <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>
+                                <path d="M22 12A10 10 0 0 0 12 2v10z"/>
+                            </svg>
+                        </div>
+                        <p>Generate images first to see evaluation metrics</p>
+                        <p class="hint">Scores, failure analysis, and comparisons will appear here</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== ETHICS & CONTROLS TAB ===== -->
+            <div class="tab-content" id="content-ethics">
+                <div class="ethics-page">
+
+                    <!-- Ethics Card: Responsible AI -->
+                    <div class="card ethics-card">
+                        <div class="card-header">
+                            <h2 class="card-title"><span class="card-icon">🛡️</span> Responsible AI Guardrails</h2>
+                        </div>
+                        <div class="ethics-content">
+                            <p class="ethics-intro">
+                                PetVision AI is designed for <strong>educational use only</strong>. Every output includes
+                                built-in safeguards to ensure images are never mistaken for real clinical photographs.
+                            </p>
+
+                            <div class="guardrail-grid">
+                                <div class="guardrail-item">
+                                    <div class="guardrail-icon">🖼️</div>
+                                    <h3>Image Watermarking</h3>
+                                    <p>Every generated image is watermarked with:<br>
+                                    <code>AI-GENERATED ILLUSTRATION • EDUCATIONAL USE ONLY • NOT CLINICAL ADVICE</code></p>
+                                </div>
+                                <div class="guardrail-item">
+                                    <div class="guardrail-icon">🚫</div>
+                                    <h3>Negative Prompt Filtering</h3>
+                                    <p>The following content is actively blocked via negative prompts:
+                                    <code>cartoon, anime, gore, graphic violence, extra limbs, deformed, distorted, watermark, text</code></p>
+                                </div>
+                                <div class="guardrail-item">
+                                    <div class="guardrail-icon">📏</div>
+                                    <h3>Severity Scaling</h3>
+                                    <p>Conditions are rendered at a controlled severity level (1-5). The system prevents
+                                    exaggerated or graphic medical depictions, maintaining educational appropriateness.</p>
+                                </div>
+                                <div class="guardrail-item">
+                                    <div class="guardrail-icon">📋</div>
+                                    <h3>Clinical Disclaimer</h3>
+                                    <p>All outputs are clearly labeled as AI-generated illustrations, not clinical photographs.
+                                    They must not be used for diagnosis, treatment, or any medical decision-making.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Prompt Mapping Strategy Card -->
+                    <div class="card ethics-card">
+                        <div class="card-header">
+                            <h2 class="card-title"><span class="card-icon">🔬</span> Data-to-Prompt Mapping Strategy</h2>
+                        </div>
+                        <div class="ethics-content">
+                            <p class="ethics-intro">
+                                Structured inputs are transformed into optimized image prompts using a 5-part pipeline.
+                                This strategy ensures anatomical accuracy, clinical specificity, and environmental consistency.
+                            </p>
+                            <div class="mapping-pipeline">
+                                <div class="pipeline-step">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <h4>Subject Anchor</h4>
+                                        <p><strong>Input:</strong> Animal + Breed → <strong>Output:</strong> "{Breed} {Animal Descriptor}"</p>
+                                        <p class="step-example">e.g., "Golden Retriever domestic dog"</p>
+                                    </div>
+                                </div>
+                                <div class="pipeline-step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <h4>Behavioral Conditioning</h4>
+                                        <p><strong>Input:</strong> Condition + Severity → <strong>Output:</strong> Behavioral description</p>
+                                        <p class="step-example">e.g., "standing on three legs, holding the injured front leg raised"</p>
+                                    </div>
+                                </div>
+                                <div class="pipeline-step">
+                                    <div class="step-number">3</div>
+                                    <div class="step-content">
+                                        <h4>Clinical Specificity</h4>
+                                        <p><strong>Input:</strong> Condition → <strong>Output:</strong> Visual detail + Anatomical location</p>
+                                        <p class="step-example">e.g., "with a visibly swollen front left leg joint"</p>
+                                    </div>
+                                </div>
+                                <div class="pipeline-step">
+                                    <div class="step-number">4</div>
+                                    <div class="step-content">
+                                        <h4>Environment Context</h4>
+                                        <p><strong>Input:</strong> Environment → <strong>Output:</strong> Scene description</p>
+                                        <p class="step-example">e.g., "on a stainless steel examination table inside a veterinary clinic"</p>
+                                    </div>
+                                </div>
+                                <div class="pipeline-step">
+                                    <div class="step-number">5</div>
+                                    <div class="step-content">
+                                        <h4>Quality & Ethics Guard</h4>
+                                        <p><strong>Static Suffix:</strong> "Documentary-style veterinary photograph, natural lighting."</p>
+                                        <p class="step-example">+ Negative prompt blocks harmful/unrealistic content</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Technology Stack Card -->
+                    <div class="card ethics-card">
+                        <div class="card-header">
+                            <h2 class="card-title"><span class="card-icon">⚙️</span> Technology Stack</h2>
+                        </div>
+                        <div class="ethics-content">
+                            <div class="tech-grid">
+                                <div class="tech-item">
+                                    <h4>🧠 Image Generation</h4>
+                                    <p>Stable Diffusion v1.5 via HuggingFace <code>diffusers</code> library. Local inference with PyTorch.</p>
+                                </div>
+                                <div class="tech-item">
+                                    <h4>🤖 Prompt Engineering</h4>
+                                    <p>Agentic prompt builder with condition-specific anatomy, severity-scaled behavior, and negative prompt guards.</p>
+                                </div>
+                                <div class="tech-item">
+                                    <h4>📊 Evaluation Engine</h4>
+                                    <p>Heuristic scoring for prompt alignment, image consistency, diversity, visual quality, and failure analysis.</p>
+                                </div>
+                                <div class="tech-item">
+                                    <h4>🌐 Web Framework</h4>
+                                    <p>FastAPI backend with vanilla HTML/CSS/JS frontend. Glassmorphism UI with micro-animations.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h3 class="loading-title" id="loading-title">Generating...</h3>
+            <p class="loading-subtitle" id="loading-subtitle">Building structured prompts and generating images</p>
+            <div class="loading-progress">
+                <div class="loading-bar" id="loading-bar"></div>
+                <span class="loading-percentage" id="loading-percentage">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightbox-close">&times;</button>
+        <img class="lightbox-image" id="lightbox-image" src="" alt="Full size preview">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

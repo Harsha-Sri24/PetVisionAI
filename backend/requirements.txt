@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+Pillow
+huggingface_hub
+torch
+torchvision
+diffusers
+transformers
+accelerate
+safetensors
