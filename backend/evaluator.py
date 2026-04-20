@@ -30,6 +30,7 @@ QUALITY_KEYWORDS = [
     "realistic", "detailed", "4k", "professional", "sharp focus",
     "anatomically accurate", "studio lighting", "clinical",
     "veterinary", "medical", "high quality", "photography",
+    "wide angle", "full body", "photorealistic",
 ]
 
 ANATOMY_KEYWORDS = [
@@ -393,6 +394,38 @@ class Evaluator:
                 "improvement": (
                     "Structured prompts with 30-50 words produce the most consistent "
                     "and accurate veterinary visualizations."
+                ),
+            })
+
+        # Check: CLIP token budget
+        # Approximate: CLIP tokenizes ~1.33 tokens per word
+        approx_tokens = int(word_count * 1.33)
+        if approx_tokens > 60:
+            failures.append({
+                "issue": "Token Budget Warning",
+                "severity": "medium",
+                "explanation": (
+                    f"The prompt uses ~{approx_tokens} CLIP tokens (estimated from {word_count} words). "
+                    "SD 1.5's CLIP encoder has a 75-token hard limit — tokens beyond this are silently truncated."
+                ),
+                "improvement": (
+                    "Compress the prompt to ≤55 tokens. Remove redundant adjectives and "
+                    "use emphasis weights (e.g. '(swollen:1.3)') instead of extra words."
+                ),
+            })
+
+        # Check: full-body composition
+        if "full body" in prompt_lower or "wide angle" in prompt_lower:
+            failures.append({
+                "issue": "Full-Body Composition Note",
+                "severity": "info",
+                "explanation": (
+                    "Full-body prompts require portrait aspect ratio (512×768) to prevent "
+                    "head-only cropping. Ensure the engine is configured for portrait output."
+                ),
+                "improvement": (
+                    "The engine is configured for 512×768 portrait output. "
+                    "Grounding cues like 'paws on floor' help anchor the lower body."
                 ),
             })
 
