@@ -6,7 +6,7 @@ PetVision AI generates realistic, educational animal health images using structu
 
 ---
 
-## 🏗️ Architecture
+##  Architecture
 
 ```
 petvision-ai/
@@ -28,7 +28,7 @@ petvision-ai/
 
 ---
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### 1. Install Dependencies
 
@@ -58,35 +58,35 @@ Navigate to [http://localhost:8000](http://localhost:8000)
 
 ---
 
-## 🧠 Core Features
+##  Core Features
 
-### 🧩 Agent Layer (Prompt Engineering)
+###  Agent Layer (Prompt Engineering)
 - Converts simple inputs (animal, breed, condition, environment) into detailed structured prompts
 - Generates matching negative prompts to suppress AI artifacts
 - Creates naive baseline prompts for comparison
 - Supports severity scaling (1-5) for condition visibility
 
-### 🎨 Engine Layer (Image Generation)
+###  Engine Layer (Image Generation)
 - Uses **Stable Diffusion XL** via HuggingFace Inference API
 - Generates 1-5 images per request
 - Graceful demo mode with styled placeholder images
 - Automatic output saving with timestamps
 
-### 📊 Evaluator Layer (Metrics)
+###  Evaluator Layer (Metrics)
 - **Prompt Alignment Score** — keyword coverage analysis
 - **Consistency Score** — uniformity across generated images
 - **Diversity Score** — variation measurement
 - **Visual Quality Score** — resolution and prompt depth proxy
 - **Failure Analysis** — detects missing conditions, anatomy risks, prompt depth issues
 
-### ⚖️ Comparison Engine
+###  Comparison Engine
 - Side-by-side naive vs. structured prompt results
 - Quantitative metrics: alignment gain, word count, quality expectations
 - Qualitative analysis: realism, accuracy, clarity, condition visibility
 
 ---
 
-## 🌐 API Endpoints
+##  API Endpoints
 
 | Endpoint | Method | Description |
 |:---|:---|:---|
@@ -98,7 +98,7 @@ Navigate to [http://localhost:8000](http://localhost:8000)
 
 ---
 
-## ⚕️ Ethics & Safety
+##  Ethics & Safety
 
 - All images are labeled: **"AI-generated illustration for educational purposes only"**
 - Disclaimer: **"Not a substitute for professional veterinary advice"**
@@ -107,7 +107,7 @@ Navigate to [http://localhost:8000](http://localhost:8000)
 
 ---
 
-## 🤖 AI Tool Transparency
+## AI Tool Transparency
 
 ### AI-Assisted Components
 - **ChatGPT/Claude** → System architecture design, prompt engineering templates, evaluation heuristics
@@ -122,7 +122,7 @@ Navigate to [http://localhost:8000](http://localhost:8000)
 
 ---
 
-## ⚙️ Deployment
+##  Deployment
 
 ### Heroku / Railway
 ```
@@ -136,7 +136,7 @@ web: uvicorn app:app --host=0.0.0.0 --port=8000
 
 ---
 
-## 📋 Tech Stack
+##  Tech Stack
 
 - **Backend:** Python, FastAPI, Uvicorn
 - **AI Engine:** HuggingFace Inference API, Stable Diffusion XL
@@ -145,4 +145,3 @@ web: uvicorn app:app --host=0.0.0.0 --port=8000
 
 ---
 
-*Built with ❤️ for veterinary education and AI transparency.*
